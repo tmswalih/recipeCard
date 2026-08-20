@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decadent Molten Chocolate Lava Cake - Interactive Recipe Card</title>
+  <meta name="description" content="An interactive gourmet recipe card featuring dynamic scaling, guided cooking mode, countdown timer, and animations.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span>Gourmet Canvas</span>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="print-btn" class="btn btn-secondary" title="Print Printable Recipe">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print Recipe</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+    <article class="recipe-card" id="recipe-card-article">
+
+      <!-- Hero Header Section -->
+      <section class="hero-section">
+        <div class="hero-image-container">
+          <img src="assets/chocolate_lava_cake.jpg" alt="Decadent Molten Chocolate Lava Cake" class="hero-image" id="recipe-img">
+          <div class="image-overlay"></div>
+          <div class="recipe-badge-overlay">
+            <span class="badge rating-badge">⭐ 4.9 (142 reviews)</span>
+            <span class="badge difficulty-badge">Medium Difficulty</span>
+          </div>
+        </div>
+
+        <div class="hero-details">
+          <div class="title-group">
+            <span class="category-tag">French Dessert Masterclass</span>
+            <h1 class="recipe-title">Decadent Molten Chocolate Lava Cake</h1>
+            <p class="recipe-subtitle">Warm, velvety dark chocolate cake with a rich flowing chocolate center, served with fresh raspberries and powdered sugar.</p>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div class="metric-info">
+                <span class="metric-label">Prep Time</span>
+                <span class="metric-value">15 mins</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+              <div class="metric-info">
+                <span class="metric-label">Bake Time</span>
+                <span class="metric-value">12 mins</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <div class="metric-info">
+                <span class="metric-label">Servings</span>
+                <div class="servings-control">
+                  <button id="servings-dec" class="servings-btn" aria-label="Decrease servings">-</button>
+                  <span id="servings-count" class="metric-value font-highlight">4</span>
+                  <button id="servings-inc" class="servings-btn" aria-label="Increase servings">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              <div class="metric-info">
+                <span class="metric-label">Calories</span>
+                <span class="metric-value">410 kcal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cooking Step Progress Bar -->
+      <section class="progress-section" id="progress-container">
+        <div class="progress-header">
+          <span class="progress-title">Cooking Progress</span>
+          <span id="progress-text" class="progress-percentage">0% Complete (0 of 5 Steps)</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Action & Filter Bar -->
+      <section class="action-bar-section">
+        <div class="action-bar">
+          <button id="toggle-ingredients-btn" class="btn btn-outline" data-state="visible">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <span class="btn-text">Hide Ingredients</span>
+          </button>
+
+          <button id="toggle-steps-btn" class="btn btn-outline" data-state="visible">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span class="btn-text">Hide Steps</span>
+          </button>
+
+          <button id="start-cooking-btn" class="btn btn-primary btn-glow">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="start-cooking-text">Start Cooking Mode</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Active Cooking Countdown Timer Card (Bonus Feature) -->
+      <section class="timer-section" id="timer-card">
+        <div class="timer-card-wrapper">
+          <div class="timer-display-group">
+            <div class="timer-icon-wrap">
+              <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="timer-text-content">
+              <h3 class="timer-title">Interactive Bake Timer</h3>
+              <p class="timer-subtitle" id="timer-status">12-minute countdown timer ready</p>
+            </div>
+          </div>
+          
+          <div class="timer-clock-box">
+            <span id="timer-display" class="timer-digits">12:00</span>
+          </div>
+
+          <div class="timer-controls">
+            <button id="timer-start-btn" class="btn btn-sm btn-accent">Start Timer</button>
+            <button id="timer-pause-btn" class="btn btn-sm btn-outline" disabled>Pause</button>
+            <button id="timer-reset-btn" class="btn btn-sm btn-text">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recipe Content Grid -->
+      <div class="content-grid">
+
+        <!-- Ingredients Column -->
+        <section class="card-column" id="ingredients-section">
+          <div class="column-header">
+            <div class="header-title-wrap">
+              <svg class="column-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+              <h2>Ingredients</h2>
+            </div>
+            <span class="count-pill"><span id="checked-count">0</span> / <span id="total-ingredients">10</span> gathered</span>
+          </div>
+
+          <div class="collapsible-content" id="ingredients-container">
+            <ul class="ingredients-list" id="ingredients-list">
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="100">100</span><span class="unit">g</span> High-quality dark chocolate (70% cocoa)
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="100">100</span><span class="unit">g</span> Unsalted butter (plus extra for ramekins)
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="2">2</span> Large free-range eggs
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="2">2</span> Large egg yolks
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="50">50</span><span class="unit">g</span> Fine caster sugar
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="20">20</span><span class="unit">g</span> All-purpose flour (sifted)
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="1">1</span><span class="unit"> tsp</span> Pure vanilla bean extract
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="1">1</span><span class="unit"> pinch</span> Fine sea salt
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    <span class="qty" data-base="2">2</span><span class="unit"> tbsp</span> Dutch-processed cocoa powder (for coating)
+                  </span>
+                </label>
+              </li>
+
+              <li class="ingredient-item">
+                <label class="custom-checkbox-container">
+                  <input type="checkbox" class="ingredient-checkbox">
+                  <span class="checkmark"></span>
+                  <span class="ingredient-text">
+                    Fresh raspberries & mint leaves (for garnish)
+                  </span>
+                </label>
+              </li>
+
+            </ul>
+          </div>
+        </section>
+
+        <!-- Instructions Column -->
+        <section class="card-column" id="steps-section">
+          <div class="column-header">
+            <div class="header-title-wrap">
+              <svg class="column-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <h2>Step-by-Step Instructions</h2>
+            </div>
+            <span class="count-pill">5 Steps</span>
+          </div>
+
+          <!-- Step Navigation Bar (active during Start Cooking mode) -->
+          <div class="step-nav-bar" id="step-nav-bar" style="display: none;">
+            <button id="prev-step-btn" class="btn btn-sm btn-outline" disabled>← Previous Step</button>
+            <span id="active-step-indicator" class="step-nav-status">Step 1 of 5</span>
+            <button id="next-step-btn" class="btn btn-sm btn-accent">Next Step →</button>
+          </div>
+
+          <div class="collapsible-content" id="steps-container">
+            <ol class="steps-list" id="steps-list">
+
+              <li class="step-item" data-step="1">
+                <div class="step-number-badge">1</div>
+                <div class="step-content">
+                  <div class="step-title">Prep Oven & Ramekins</div>
+                  <p class="step-description">Preheat your oven to 200°C (390°F / Gas Mark 6). Generously butter four 150ml (5oz) ramekins. Dust the interior thoroughly with cocoa powder, tapping out any excess to prevent sticking.</p>
+                  <div class="step-action-bar">
+                    <button class="mark-step-btn btn btn-xs btn-outline">Mark Step Completed</button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item" data-step="2">
+                <div class="step-number-badge">2</div>
+                <div class="step-content">
+                  <div class="step-title">Melt Chocolate & Butter</div>
+                  <p class="step-description">Chop the dark chocolate finely. Combine butter and chocolate in a heatproof bowl set over a pan of gently simmering water (bain-marie). Stir occasionally until melted and glossy. Remove from heat and let cool for 3–4 minutes.</p>
+                  <div class="step-action-bar">
+                    <button class="mark-step-btn btn btn-xs btn-outline">Mark Step Completed</button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item" data-step="3">
+                <div class="step-number-badge">3</div>
+                <div class="step-content">
+                  <div class="step-title">Whisk Eggs & Sugar</div>
+                  <p class="step-description">In a large bowl, beat the whole eggs, egg yolks, caster sugar, vanilla bean extract, and sea salt together using an electric whisk for about 3–4 minutes until pale, thick, and ribbon-like.</p>
+                  <div class="step-action-bar">
+                    <button class="mark-step-btn btn btn-xs btn-outline">Mark Step Completed</button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item" data-step="4">
+                <div class="step-number-badge">4</div>
+                <div class="step-content">
+                  <div class="step-title">Fold Batter Together</div>
+                  <p class="step-description">Gently pour the cooled chocolate mixture into the whipped egg mixture, folding with a spatula. Sift in the flour and fold gently until smooth. Take care not to deflate the incorporated air.</p>
+                  <div class="step-action-bar">
+                    <button class="mark-step-btn btn btn-xs btn-outline">Mark Step Completed</button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="step-item" data-step="5">
+                <div class="step-number-badge">5</div>
+                <div class="step-content">
+                  <div class="step-title">Bake & Serve Hot</div>
+                  <p class="step-description">Divide batter evenly among prepared ramekins. Place on a baking sheet and bake for exactly 11 to 12 minutes. The tops should be set while centers remain soft. Run a knife around edges, invert onto plates, top with fresh berries, and serve immediately!</p>
+                  <div class="step-action-bar">
+                    <button class="mark-step-btn btn btn-xs btn-outline">Mark Step Completed</button>
+                  </div>
+                </div>
+              </li>
+
+            </ol>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Chef's Pro Tips & Nutrition Section -->
+      <section class="extra-info-section">
+        <div class="extra-card pro-tips-card">
+          <div class="extra-card-header">
+            <svg class="extra-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <h3>Chef's Secrets for Success</h3>
+          </div>
+          <ul>
+            <li><strong>Oven Temperature:</strong> Every oven varies. Test one cake first if making for guests—11 mins yields a liquid lava center, while 13 mins produces a moist sponge center.</li>
+            <li><strong>Chocolate Quality:</strong> Use high-grade 70% dark cocoa chocolate for the deepest flavor and ideal melting viscosity.</li>
+          </ul>
+        </div>
+
+        <div class="extra-card nutrition-card">
+          <div class="extra-card-header">
+            <svg class="extra-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <h3>Nutrition (Per Serving)</h3>
+          </div>
+          <div class="nutrition-grid">
+            <div class="nutri-item"><span class="nutri-val">410</span><span class="nutri-lbl">Calories</span></div>
+            <div class="nutri-item"><span class="nutri-val">28g</span><span class="nutri-lbl">Fat</span></div>
+            <div class="nutri-item"><span class="nutri-val">34g</span><span class="nutri-lbl">Carbs</span></div>
+            <div class="nutri-item"><span class="nutri-val">7g</span><span class="nutri-lbl">Protein</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="recipe-footer">
+        <p>© 2026 Gourmet Canvas Interactive Recipe Studio. Designed with HTML5, CSS Animations & JavaScript.</p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- JavaScript Script -->
+  <script src="script.js"></script>
+</body>
+</html>
